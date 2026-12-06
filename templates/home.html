@@ -1,0 +1,48 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<section class="hero">
+    <div class="hero-text">
+        <h1>Застрял на задаче? Покажи код — тебе помогут.</h1>
+        <p class="lead">
+            Выложи свою задачу или код с ошибкой. Другие программисты ответят
+            кодом или объяснением своими словами.
+        </p>
+        <div class="hero-actions">
+            <a class="btn btn-primary" href="{% url 'task_list' %}">Смотреть задачи</a>
+            {% if not user.is_authenticated %}
+                <a class="btn btn-ghost" href="{% url 'register' %}">Создать аккаунт</a>
+            {% endif %}
+        </div>
+    </div>
+
+    <figure class="hero-code">
+        <figcaption>Пример вопроса: почему программа падает на пустом списке?</figcaption>
+<pre class="code"><code>def average(numbers):
+    return sum(numbers) / len(numbers)
+
+print(average([]))
+# ZeroDivisionError: division by zero</code></pre>
+    </figure>
+</section>
+
+<section class="steps">
+    <h2>Как это работает</h2>
+    <ol class="steps-list">
+        <li>
+            <h3>Опиши задачу</h3>
+            <p>Напиши, что хочешь получить, и приложи свой код, если он уже есть.</p>
+        </li>
+        <li>
+            <h3>Получи ответы</h3>
+            <p>Другие пользователи пришлют решение кодом или текстовым объяснением.</p>
+        </li>
+        <li>
+            <h3>Помогай сам</h3>
+            <p>Открой чужую задачу и подскажи, как её решить.</p>
+        </li>
+    </ol>
+</section>
+{% endblock %}
+>
+</html>

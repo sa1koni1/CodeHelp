@@ -1,0 +1,85 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ task.title }} — CodeHelp{% endblock %}
+
+{% block content %}
+<article class="task">
+    <a class="back" href="{% url 'task_list' %}">← Все задачи</a>
+    <h1>{{ task.title }}</h1>
+    <div class="meta">
+        <span>{{ task.author.username }}</span>
+        <span>{{ task.created_at|date:"d.m.Y H:i" }}</span>
+    </div>
+
+    {% if user == task.author %}
+        <div class="task-actions">
+            <a class="btn btn-ghost btn-small" href="{% url 'task_edit' task.pk %}">Редактировать</a>
+            <a class="btn btn-ghost btn-small" href="{% url 'task_delete' task.pk %}">Удалить</a>
+        </div>
+    {% endif %}
+
+    <div class="prose">{{ task.description|linebreaks }}</div>
+
+    {% if task.code %}
+        <pre class="code"><code>{{ task.code }}</code></pre>
+    {% endif %}
+</article>
+
+<section class="answers">
+    <h2>Ответы: {{ answers|length }}</h2>
+
+    {% for answer in answers %}
+        <div class="answer{% if answer.pk == task.best_answer_id %} answer-best{% endif %}">
+            {% if answer.pk == task.best_answer_id %}
+                <p class="best-label">Лучший ответ</p>
+            {% endif %}
+
+            <div class="meta">
+                <span>{{ answer.author.username }}</span>
+                <span>{{ answer.created_at|date:"d.m.Y H:i" }}</span>
+            </div>
+            {% if answer.text %}
+                <div class="prose">{{ answer.text|linebreaks }}</div>
+            {% endif %}
+            {% if answer.code %}
+                <pre class="code"><code>{{ answer.code }}</code></pre>
+            {% endif %}
+
+            <div class="answer-actions">
+                {% if user == task.author %}
+                    <form class="inline-form" method="post" action="{% url 'answer_best' answer.pk %}">
+                        {% csrf_token %}
+                        <button class="btn btn-ghost btn-small" type="submit">
+                            {% if answer.pk == task.best_answer_id %}Снять отметку{% else %}Отметить как лучший{% endif %}
+                        </button>
+                    </form>
+                {% endif %}
+                {% if user == answer.author %}
+                    <form class="inline-form" method="post" action="{% url 'answer_delete' answer.pk %}">
+                        {% csrf_token %}
+                        <button class="btn btn-ghost btn-small" type="submit">Удалить</button>
+                    </form>
+                {% endif %}
+            </div>
+        </div>
+    {% empty %}
+        <p class="muted">Ответов пока нет. Станьте первым, кто поможет.</p>
+    {% endfor %}
+</section>
+
+<section class="answer-form">
+    <h2>Ваш ответ</h2>
+    {% if user.is_authenticated %}
+        <form class="form" method="post">
+            {% csrf_token %}
+            {{ form.as_p }}
+            <button class="btn btn-primary" type="submit">Отправить ответ</button>
+        </form>
+    {% else %}
+        <p class="muted">
+            Чтобы ответить, <a href="{% url 'login' %}">войдите</a>
+            или <a href="{% url 'register' %}">зарегистрируйтесь</a>.
+        </p>
+    {% endif %}
+</section>
+{% endblock %}

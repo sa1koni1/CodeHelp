@@ -1,0 +1,15 @@
+{% extends 'base.html' %}
+
+{% block title %}Удаление задачи — CodeHelp{% endblock %}
+
+{% block content %}
+<div class="form-page">
+    <h1>Удалить задачу?</h1>
+    <p>Задача «{{ task.title }}» и все ответы на неё будут удалены. Это нельзя отменить.</p>
+    <form method="post">
+        {% csrf_token %}
+        <button class="btn btn-danger" type="submit">Удалить</button>
+        <a class="btn btn-ghost" href="{% url 'task_detail' task.pk %}">Отмена</a>
+    </form>
+</div>
+{% endblock %}

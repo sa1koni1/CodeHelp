@@ -1,0 +1,15 @@
+{% extends 'base.html' %}
+
+{% block title %}Регистрация — CodeHelp{% endblock %}
+
+{% block content %}
+<div class="form-page">
+    <h1>Регистрация</h1>
+    <form class="form" method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button class="btn btn-primary" type="submit">Создать аккаунт</button>
+    </form>
+    <p class="form-hint">Уже есть аккаунт? <a href="{% url 'login' %}">Войти</a></p>
+</div>
+{% endblock %}
